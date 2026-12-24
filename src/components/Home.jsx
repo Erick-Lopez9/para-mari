@@ -20,23 +20,25 @@ import {
 
 import "./Home.css";
 
+
 const fotos = [
   {
-    src: "/fotos/foto1.webp.jpeg",
+    src: "/para-mari/fotos/foto1.webp.jpeg",
     titulo: "Un momento especial",
     mensaje: "De esos abrazos que quisiera repetir mil veces."
   },
   {
-    src: "/fotos/foto2.webp.jpeg",
+    src: "/para-mari/fotos/foto2.webp.jpeg",
     titulo: "Nuestra Navidad",
     mensaje: "Una Navidad que siempre guardaré en mi corazón."
   },
   {
-    src: "/fotos/foto3.webp.jpeg",
+    src: "/para-mari/fotos/foto3.webp.jpeg",
     titulo: "Mi lugar favorito",
     mensaje: "Los momentos contigo siempre tienen algo especial."
   }
 ];
+
 
 const secciones = [
   {
