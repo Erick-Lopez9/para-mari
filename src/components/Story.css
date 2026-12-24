@@ -1,0 +1,125 @@
+
+.story-section {
+  padding: 90px 7%;
+  background: #fffaf8;
+  color: #75475b;
+}
+
+.story-timeline {
+  max-width: 750px;
+  margin: 55px auto 0;
+  position: relative;
+}
+
+.story-timeline::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 15px;
+  bottom: 20px;
+  width: 2px;
+  background: #f0cbd8;
+}
+
+.story-item {
+  position: relative;
+  padding-left: 65px;
+  margin-bottom: 30px;
+}
+
+.story-marker {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f8e3ea;
+  color: #d77f9c;
+  display: grid;
+  place-items: center;
+  border: 4px solid #fffaf8;
+  z-index: 1;
+}
+
+.story-card {
+  background: #fff;
+  border: 1px solid #f2dce3;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 25px #dbaabb15;
+}
+
+.story-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #bd8297;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+.story-emoji {
+  font-size: 28px;
+  margin-top: 17px;
+}
+
+.story-card h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin: 9px 0;
+  color: #805064;
+}
+
+.story-card p {
+  color: #947481;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.story-special {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c17d96;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.story-ending {
+  text-align: center;
+  max-width: 500px;
+  margin: 50px auto 0;
+  color: #d889a4;
+}
+
+.story-ending p {
+  color: #805064;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.story-ending span {
+  font-size: 13px;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .story-section {
+    padding: 70px 5%;
+  }
+
+  .story-item {
+    padding-left: 48px;
+  }
+
+  .story-card {
+    padding: 20px 17px;
+  }
+
+  .story-card h3 {
+    font-size: 20px;
+  }
+}

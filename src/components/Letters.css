@@ -1,0 +1,131 @@
+
+.letters-section {
+  padding: 90px 7%;
+  background: #fff8f7;
+  text-align: center;
+}
+
+.letters-grid {
+  max-width: 950px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.letter-envelope {
+  border: 1px solid #f2dce3;
+  border-radius: 22px;
+  background: #fff;
+  padding: 35px 18px;
+  color: #704b5a;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.letter-envelope:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px #e8b9c633;
+}
+
+.envelope-icon {
+  width: 75px;
+  height: 65px;
+  margin: 0 auto 20px;
+  color: #df8da8;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.envelope-icon svg:last-child {
+  position: absolute;
+  top: 23px;
+  left: 30px;
+}
+
+.letter-envelope h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.letter-envelope span {
+  font-size: 12px;
+  color: #bd8799;
+}
+
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #241322bb;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.letter-paper {
+  background: #fffaf5;
+  width: min(100%, 480px);
+  padding: 45px 35px;
+  border-radius: 8px;
+  box-shadow: 0 20px 70px #0004;
+  position: relative;
+  text-align: center;
+  animation: letterAppear .35s ease;
+}
+
+.letter-close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  border: 0;
+  background: transparent;
+  color: #9b7180;
+  cursor: pointer;
+}
+
+.letter-paper > span {
+  display: block;
+  margin-top: 15px;
+  color: #c17d96;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.letter-paper h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #75475b;
+  margin: 15px 0;
+}
+
+.letter-paper p {
+  color: #765d65;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.letter-signature {
+  color: #c17d96;
+  font-family: Georgia, serif;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+@keyframes letterAppear {
+  from { opacity: 0; transform: translateY(20px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 700px) {
+  .letters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .letter-paper {
+    padding: 40px 23px;
+  }
+}

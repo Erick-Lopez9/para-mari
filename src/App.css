@@ -1,0 +1,463 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+.christmas-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 20px 55px;
+  color: #fff8fa;
+  background:
+    radial-gradient(ellipse at 50% 45%, #74384f 0%, transparent 50%),
+    linear-gradient(145deg, #241c2b, #482536 55%, #251c2a);
+}
+
+.christmas-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.lights {
+  position: absolute;
+  color: #f8c9a5;
+  font-size: 20px;
+  letter-spacing: 8px;
+  opacity: 0.8;
+  text-shadow: 0 0 12px #ffb8a5;
+  animation: lightGlow 2s infinite alternate;
+}
+
+.lights-top {
+  top: 20px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.top-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #efb7c8;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.main-title,
+.welcome-screen h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 8vw, 57px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  color: #fff4f6;
+}
+
+.main-title span,
+.welcome-screen h1 span {
+  display: block;
+  color: #f1afc4;
+  margin-top: 7px;
+}
+
+.intro-text {
+  color: #e5cbd5;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 390px;
+  margin: 22px auto 10px;
+}
+
+/* CAJA DE REGALO */
+
+.gift-scene {
+  width: 260px;
+  height: 260px;
+  margin: 12px auto 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-scene:focus-visible {
+  outline: 2px solid #f4c1d0;
+  border-radius: 25px;
+}
+
+.gift-box {
+  position: relative;
+  width: 180px;
+  height: 165px;
+  margin-top: 30px;
+  animation: giftFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 18px 18px #120c1690);
+}
+
+.gift-base {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 180px;
+  height: 125px;
+  border-radius: 5px 5px 12px 12px;
+  background: linear-gradient(100deg, #a92e53, #e65f83 50%, #a92e53);
+  overflow: hidden;
+  box-shadow: inset 0 -8px 15px #76203955;
+}
+
+.gift-ribbon {
+  position: absolute;
+  left: 72px;
+  height: 100%;
+  width: 36px;
+  background: linear-gradient(90deg, #f5c5b7, #fff0e6, #f5c5b7);
+  box-shadow: 0 0 12px #fff1e455;
+}
+
+.gift-lid {
+  position: absolute;
+  z-index: 3;
+  top: 5px;
+  left: -10px;
+  width: 200px;
+  height: 42px;
+  border-radius: 7px;
+  background: linear-gradient(100deg, #c83f65, #fa88a4, #c83f65);
+  box-shadow: inset 0 -5px 8px #8b274555;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid-ribbon {
+  position: absolute;
+  left: 82px;
+  top: 0;
+  height: 42px;
+  width: 36px;
+  background: linear-gradient(90deg, #f5c5b7, #fff0e6, #f5c5b7);
+}
+
+.gift-bow {
+  position: absolute;
+  left: 50%;
+  top: -29px;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 45px;
+}
+
+.bow-left,
+.bow-right {
+  position: absolute;
+  top: 8px;
+  width: 43px;
+  height: 31px;
+  border: 9px solid #ffe1d9;
+  border-radius: 70% 70% 10% 70%;
+  box-shadow: 0 2px 7px #0003;
+}
+
+.bow-left {
+  left: 0;
+  transform: rotate(25deg);
+}
+
+.bow-right {
+  right: 0;
+  transform: scaleX(-1) rotate(25deg);
+}
+
+.bow-center {
+  position: absolute;
+  left: 37px;
+  top: 17px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff0e6;
+  z-index: 2;
+}
+
+.gift-heart {
+  position: absolute;
+  z-index: 2;
+  top: 47px;
+  left: 119px;
+  color: white;
+  opacity: 0.9;
+}
+
+.gift-glow {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: #f18bab20;
+  filter: blur(35px);
+  animation: glowPulse 2.5s infinite alternate;
+}
+
+/* APERTURA DE LA CAJA */
+
+.is-open .gift-lid {
+  transform: translate(15px, -115px) rotate(18deg);
+}
+
+.is-open .gift-box {
+  animation: giftOpened 1s forwards;
+}
+
+.gift-sparkles {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  color: #ffe7b5;
+  filter: drop-shadow(0 0 12px #ffd9a5);
+  animation: sparklePop 1.2s ease forwards;
+}
+
+.touch-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  color: #f3c6d4;
+  font-size: 13px;
+  animation: softPulse 2s infinite;
+}
+
+.opened-message {
+  animation: fadeIn 1s ease;
+  margin-top: 10px;
+}
+
+.opened-message h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: #f6c0d0;
+  margin-bottom: 10px;
+}
+
+.opened-message p {
+  color: #e5cbd5;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.continue-button {
+  margin-top: 22px;
+  padding: 14px 24px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #f7c0d0;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #e77f9e, #c94f76);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #e77f9e40;
+  transition: transform .3s;
+}
+
+.continue-button:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* PANTALLA DE BIENVENIDA */
+
+.welcome-screen {
+  padding: 45px 25px;
+  border: 1px solid #ffffff24;
+  border-radius: 28px;
+  background: #ffffff0b;
+  backdrop-filter: blur(12px);
+  animation: fadeIn 1s ease;
+}
+
+.welcome-icon {
+  color: #e88da9;
+  margin-bottom: 22px;
+}
+
+.welcome-subtitle {
+  display: block;
+  color: #edb5c8;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.welcome-screen h1 {
+  font-size: clamp(34px, 7vw, 48px);
+}
+
+.welcome-screen p {
+  color: #e5cbd5;
+  line-height: 1.9;
+  font-size: 14px;
+  margin: 25px auto;
+  max-width: 370px;
+}
+
+.welcome-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #f2b8c9;
+  font-size: 12px;
+}
+
+.welcome-screen .coming-soon {
+  font-family: 'Playfair Display', serif;
+  color: #f5c5d4;
+  font-size: 18px;
+}
+
+/* NIEVE */
+
+.snow-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -15px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.65;
+  animation: snowFall linear infinite;
+  pointer-events: none;
+}
+
+/* PIE DE PAGINA */
+
+.christmas-footer {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #cfaeba;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* ANIMACIONES */
+
+@keyframes snowFall {
+  to {
+    transform: translate3d(30px, 110vh, 0);
+  }
+}
+
+@keyframes giftFloat {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes giftOpened {
+  to {
+    transform: translateY(10px) scale(.94);
+  }
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: scale(.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes glowPulse {
+  to {
+    transform: scale(1.25);
+    opacity: .7;
+  }
+}
+
+@keyframes lightGlow {
+  to {
+    opacity: .45;
+    text-shadow: 0 0 22px #ffb8a5;
+  }
+}
+
+@keyframes softPulse {
+  50% {
+    opacity: .6;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+  .christmas-page {
+    padding: 65px 18px 55px;
+  }
+
+  .intro-text {
+    font-size: 13px;
+  }
+
+  .gift-scene {
+    transform: scale(.92);
+    margin-top: 5px;
+    margin-bottom: -5px;
+  }
+
+  .christmas-footer {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
